@@ -27,6 +27,44 @@
   letter-spacing: 0.04em;
 }
 
+.toolbarActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.editToggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.editToggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.editToggleActive {
+  border-color: var(--accent);
+  background: rgba(124, 91, 245, 0.12);
+  color: var(--accent);
+}
+
+.diffToggleActive {
+  border-color: #34d399;
+  background: rgba(52, 211, 153, 0.12);
+  color: #34d399;
+}
+
 .editorWrapper {
   flex: 1;
   min-height: 0;

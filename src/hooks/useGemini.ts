@@ -11,6 +11,7 @@ function createId() {
 export function useGemini() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [currentCode, setCurrentCode] = useState<string | null>(null);
+  const [previousCode, setPreviousCode] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [codeAnalysis, setCodeAnalysis] = useState<CodeAnalysis | null>(null);
@@ -55,6 +56,7 @@ export function useGemini() {
       ];
 
       if (code) {
+        setPreviousCode(currentCode);
         setCurrentCode(code);
       }
     } catch (err) {
@@ -73,7 +75,7 @@ export function useGemini() {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [currentCode]);
 
   const requestAnalysis = useCallback(() => {
     if (!currentCode || isAnalyzing) return;
@@ -90,12 +92,19 @@ export function useGemini() {
     }, 500);
   }, [currentCode, isAnalyzing]);
 
+  const updateCode = useCallback((code: string) => {
+    setCurrentCode(code);
+    setCodeAnalysis(null);
+  }, []);
+
   return {
     messages,
     currentCode,
+    previousCode,
     isLoading,
     error,
     sendPrompt,
+    updateCode,
     codeAnalysis,
     isAnalyzing,
     requestAnalysis,

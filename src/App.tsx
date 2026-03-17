@@ -1,3 +1,4 @@
+import { useState, useCallback } from 'react';
 import Header from './components/Header';
 import ChatPanel from './components/ChatPanel';
 import CodeEditor from './components/CodeEditor';
@@ -11,12 +12,19 @@ export default function App() {
   const {
     messages,
     currentCode,
+    previousCode,
     isLoading,
     sendPrompt,
+    updateCode,
     codeAnalysis,
     isAnalyzing,
     requestAnalysis,
   } = useGemini();
+
+  const [previewExpanded, setPreviewExpanded] = useState(false);
+  const togglePreviewExpanded = useCallback(() => {
+    setPreviewExpanded((prev) => !prev);
+  }, []);
 
   return (
     <>
@@ -26,15 +34,21 @@ export default function App() {
           <ChatPanel messages={messages} isLoading={isLoading} onSend={sendPrompt} />
         </div>
         <div className={styles.rightPanel}>
-          <CodeEditor code={currentCode} />
-          <FeedbackBar onSend={sendPrompt} disabled={isLoading} hasCode={!!currentCode} />
-          <LivePreview code={currentCode} />
-          <CodeAnalysisPanel
-            analysis={codeAnalysis}
-            isAnalyzing={isAnalyzing}
-            onRequest={requestAnalysis}
-            hasCode={!!currentCode}
-          />
+          {!previewExpanded && (
+            <>
+              <CodeEditor code={currentCode} previousCode={previousCode} onCodeChange={updateCode} />
+              <FeedbackBar onSend={sendPrompt} disabled={isLoading} hasCode={!!currentCode} />
+            </>
+          )}
+          <LivePreview code={currentCode} expanded={previewExpanded} onToggleExpand={togglePreviewExpanded} />
+          {!previewExpanded && (
+            <CodeAnalysisPanel
+              analysis={codeAnalysis}
+              isAnalyzing={isAnalyzing}
+              onRequest={requestAnalysis}
+              hasCode={!!currentCode}
+            />
+          )}
         </div>
       </main>
     </>

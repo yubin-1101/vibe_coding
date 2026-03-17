@@ -26,6 +26,37 @@
   letter-spacing: 0.04em;
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.expandBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.expandBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.expandBtnActive {
+  border-color: var(--accent);
+  background: rgba(124, 91, 245, 0.12);
+  color: var(--accent);
+}
+
 .dots {
   display: flex;
   gap: 6px;
